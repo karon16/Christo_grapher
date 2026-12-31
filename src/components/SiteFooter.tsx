@@ -70,14 +70,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                   </a>
                 </li>
               )}
-              <li className="pt-2">
-                <Link
-                  href="/admin"
-                  className="meta-label hover:text-[var(--ink)] transition-colors"
-                >
-                  Studio / Admin →
-                </Link>
-              </li>
+
             </ul>
           </div>
         </div>
