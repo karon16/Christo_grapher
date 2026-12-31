@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f5f0;
+  --paper-subtle: #efece5;
+  --ink: #111111;
+  --ink-secondary: #34322e;
+  --ink-muted: #66635c;
+  --rule: rgba(17, 17, 17, 0.14);
+  --rule-strong: rgba(17, 17, 17, 0.34);
+  --plate-bg: #ebe8e0;
+  --plate-tone-a: #e7e4dc;
+  --plate-tone-b: #dedad0;
+  --plate-mark: rgba(17, 17, 17, 0.24);
+  --overlay: rgba(15, 15, 14, 0.96);
+  --overlay-ink: #f2efe8;
+  --overlay-muted: #a39f95;
+  --overlay-rule: rgba(242, 239, 232, 0.16);
+}
+
+.dark {
+  --paper: #0f0f0e;
+  --paper-subtle: #161614;
+  --ink: #eae6de;
+  --ink-secondary: #c9c4b9;
+  --ink-muted: #938f86;
+  --rule: rgba(234, 230, 222, 0.15);
+  --rule-strong: rgba(234, 230, 222, 0.38);
+  --plate-bg: #181816;
+  --plate-tone-a: #1a1a18;
+  --plate-tone-b: #22221f;
+  --plate-mark: rgba(234, 230, 222, 0.22);
+  --overlay: rgba(8, 8, 8, 0.98);
+  --overlay-ink: #eae6de;
+  --overlay-muted: #938f86;
+  --overlay-rule: rgba(234, 230, 222, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-subtle: var(--paper-subtle);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+::selection {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Editorial typography utilities */
+.meta-label {
+  font-family: var(--font-sans);
+  font-size: 0.65625rem; /* 10.5px */
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-num {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+/* Hairline border helpers */
+.rule-t {
+  border-top: 1px solid var(--rule);
+}
+
+.rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rule-all {
+  border: 1px solid var(--rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle editorial link underline */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Clean focus rings matching monograph aesthetic */
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Hide scrollbars cleanly in subtle horizontal strips if used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Monograph image hover treatment */
+.plate-image-wrap img {
+  transition: opacity 420ms ease, filter 420ms ease;
+}
+
+.plate-trigger:hover .plate-image-wrap img {
+  opacity: 0.94;
+}
+
+/* Clean form input resets for admin portal */
+.studio-input {
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0.65rem 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border-radius: 0;
+  transition: border-color 180ms ease;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.studio-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.65;
+}
+
+.studio-box-input {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.75rem 0.875rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  border-radius: 0;
+  transition: border-color 180ms ease;
+}
+
+.studio-box-input:focus {
+  outline: none;
+  border-color: var(--ink);
 }
